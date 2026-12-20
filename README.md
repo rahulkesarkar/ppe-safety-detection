@@ -2,7 +2,7 @@
 
 **Portfolio project title:** Fine-Tuned Real-Time PPE Detection and Safety Compliance Monitoring with CUDA-Accelerated Training, TensorRT Optimization, and End-to-End MLOps Deployment.
 
-> **Implementation status:** This repository currently publishes the local Flask inference application and its supporting scripts. The tested demonstration is CPU-first and locally hosted. CUDA-accelerated training, TensorRT optimization, a live/streaming camera pipeline, and production MLOps deployment are not implemented or verified in this application release. The portfolio title is retained as the requested project title, not as a claim that every named capability has shipped.
+> **Implementation status:** Historical records document CUDA fine-tuning of the M70 YOLO11n checkpoint on an NVIDIA Tesla T4. That was a separate Kaggle training workflow. This repository publishes the local Flask still-image inference application, which defaults to CPU. TensorRT engine export/inference, live or RTSP camera processing, and production MLOps orchestration/deployment are **not implemented or verified in this release**. The full portfolio title is retained as the requested project title; it must not be read as proof that every named capability has shipped.
 
 A local Flask application for image-based inference using a frozen four-class YOLO11n M70 checkpoint. The server defaults to `127.0.0.1`. Uploaded images are decoded in memory and are not intentionally persisted by the application.
 
@@ -31,6 +31,12 @@ Expected size: **10,806,675 bytes**
 Expected SHA-256: `0df5c3d6681a7409e2f45fe420c954adc9d47fe4a0489a9ec2be4cbe2f9e2e3f`
 
 The checkpoint binary and training dataset are not committed to this repository. The fetch script targets the recorded Kaggle dataset version 15 and verifies the exact size and digest before installing the file. Access to that Kaggle artifact remains a separate prerequisite. Do not substitute another checkpoint.
+
+## Historical CUDA training record
+
+Historical M70 artifacts document a YOLO11n fine-tuning run on NVIDIA Tesla T4 (GPU 0), CUDA 13.2, PyTorch 2.15.0+cu132, TorchVision 0.29.2+cu132 and Ultralytics 8.4.224. The history records 100 configured epochs and 100 results rows; the selected checkpoint was saved at internal epoch index 97 (one-based epoch 98). The 199-image / 941-instance validation record reports Precision 0.9147, Recall 0.7234, mAP@0.50 0.7993 and mAP@0.50:0.95 0.5845. This is development validation used during model selection, not independent test performance.
+
+The local Flask app does not perform this training run. Its source release does not include the checkpoint binary, raw training dataset, labels or complete original training notebook. See [the historical record](docs/HISTORICAL-TRAINING-RECORD.md).
 
 ## One-command launch (macOS / Linux)
 
@@ -71,15 +77,18 @@ The target-Mac run recorded **38 passing automated tests**, successful real-chec
 
 The screenshot committed at [`docs/screenshots/01-interface-controls.jpg`](docs/screenshots/01-interface-controls.jpg) is a cropped capture of the actual browser interface controls and four-class legend. It does not show prediction output; it is included as a UI reference, not as accuracy evidence. Other local evidence captures and the separate redacted evidence archive are not included in this source snapshot.
 
-## Model evaluation and limitations
+## Model evaluation and qualification
 
-- The 998-image development corpus was split into 799 training and 199 validation images. Source/worksite provenance is unresolved for most images; the validation split is **not an independent test set**.
-- A separate 12-image / 50-box supplementary evaluation is exploratory only. Reported metrics were approximately Precision 0.565, Recall 0.449, mAP@0.50 0.450 and mAP@0.50:0.95 0.307.
-- The precision/recall operating point was selected on the same small evaluation curves and is not a deployment-calibrated threshold.
-- There is no independent site-based field benchmark, production acceptance test or safety certification.
-- A detection can be missed or incorrectly classified/localized. Absence of a `no_helmet` or `no_vest` detection is not proof of PPE compliance.
+- Historical M70 validation used 199 images / 941 instances and reported Precision 0.9147, Recall 0.7234, mAP@0.50 0.7993 and mAP@0.50:0.95 0.5845. It was used during model selection and is not an independent test set.
+- A separate 12-image / 50-box supplementary evaluation is exploratory only (Precision 0.5649, Recall 0.4488, mAP@0.50 0.4496, mAP@0.50:0.95 0.3066). Precision/recall are reported at the maximum-F1 point on those same small curves, not a calibrated operating threshold.
+- On 20 December 2026, the R18 qualification decision was **NOT GRANTED** for independent test-set status. It completed a 410-pair nearest-candidate screen across 82 external images and limited crop-based retrieval; the original-image full scan was not run because the original datasets and runtime manifest were absent.
+- Internal source/worksite grouping remains unresolved for 995 of the historical 998 images. External reuse/redistribution rights are not fully cleared.
+- The target-Mac runtime record reports 38 service tests, real-checkpoint CPU smoke inference, one genuine-image browser run (11 detections: 5 helmet, 6 vest, zero no_helmet/no_vest) and controlled invalid-image handling. These are runtime checks, not model accuracy results.
+- No independent field benchmark, production acceptance test or safety certification is established. A missed or absent negative-class detection does not prove PPE compliance.
 - This is a human-review aid only. It must not be the sole basis for safety, access-control or employment decisions.
 - The app has no authentication, TLS, user accounts or multi-user security controls. Keep it bound to `127.0.0.1`; do not expose it to a network.
+
+See [the evaluation summary](docs/EVALUATION-SUMMARY.md) and [the R18 qualification record](docs/QUALIFICATION-STATUS-2026-12-20.md).
 
 ## Data provenance and redistribution
 
