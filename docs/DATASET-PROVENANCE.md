@@ -16,7 +16,7 @@ The available evidence completed an AI-assisted screen of 410 nearest-candidate 
 
 The 82-image external visual scope review categorized 35 images as construction/worksite scenes. Other images included non-target, medical/mask, sports, industrial, indoor and mixed contexts. Several likely same-source video sequence groups were flagged; image-level similarity alone does not establish worksite or session independence.
 
-See [the complete qualification status summary](QUALIFICATION-STATUS-2026-12-20.md).
+See [the complete qualification status summary](QUALIFICATION-STATUS-2026-12-20.md) and the [source-level licence and attribution register](DATASET-SOURCE-LICENSE-REGISTER.csv).
 
 ## Upstream attribution and permissions
 
