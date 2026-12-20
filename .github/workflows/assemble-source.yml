@@ -1,0 +1,42 @@
+name: Publish curated M70 source tree
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bootstrap/chunks/**"
+
+permissions:
+  contents: write
+
+jobs:
+  expand-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Reconstruct, validate, and expand the source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s bootstrap/chunks/part-000.txt
+          cat bootstrap/chunks/part-*.txt > /tmp/ppe-source.b64
+          test "$(wc -c < /tmp/ppe-source.b64 | tr -d ' ')" = "104400"
+          base64 --decode /tmp/ppe-source.b64 > /tmp/ppe-source.zip
+          unzip -t /tmp/ppe-source.zip
+          mkdir /tmp/ppe-source
+          unzip -q /tmp/ppe-source.zip -d /tmp/ppe-source
+          test -s /tmp/ppe-source/README.md
+          test -s /tmp/ppe-source/app/__init__.py
+          test -s /tmp/ppe-source/tests/test_app.py
+          cp -a /tmp/ppe-source/. .
+          rm -rf bootstrap/chunks
+          rm -f .github/workflows/expand-source.yml
+          rm -f .github/workflows/assemble-source.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: publish curated M70 inference source tree"
+          git push origin main
