@@ -15,9 +15,9 @@ These are runtime and service-contract checks. The 38 tests use a deterministic 
 
 ## Screenshots and evidence archive
 
-The repository contains one people-free crop of the actual UI controls and four-class legend at [`screenshots/01-interface-controls.jpg`](screenshots/01-interface-controls.jpg). It is a UI reference, not an inference-output screenshot.
+Two selected redacted screenshots are published under [`evidence/screenshots/`](evidence/screenshots/README.md): the app-ready state and invalid-image handling path. They document limited local M70 UI/runtime behaviour; they are not an independent accuracy benchmark or field-validation result.
 
-A separate target-Mac public-redacted evidence archive is recorded in the local deployment record with SHA-256 `3f8ac053257cdc58230a53da1381f3cee6f66ff5cec91108c21ef893f72b1187`. Its four screenshot payloads were not available in the Library/source assembly used for this update, so the archive has not been added to this repository. A further image uploaded on 20 December shows an inference session but contains an embedded worksite photo whose source-level reuse rights are not cleared; it has therefore not been republished.
+The two inference captures are withheld because redistribution rights for the embedded source photo have not been established. The evidence ZIP, logs, checkpoint and dataset files are not published.
 
 ## Model and dataset qualification
 

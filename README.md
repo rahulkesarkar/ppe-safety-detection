@@ -75,7 +75,7 @@ The confidence filter defaults to `0.25`. It is an adjustable display filter, **
 
 The target-Mac run recorded **38 passing automated tests**, successful real-checkpoint CPU smoke inference, successful local browser inference on a genuine construction-site image, and controlled invalid-image handling. The 38 tests are service/contract tests, not an accuracy benchmark. See [`docs/evidence.md`](docs/evidence.md) and [`BUILD_VERIFICATION.md`](BUILD_VERIFICATION.md).
 
-The screenshot committed at [`docs/screenshots/01-interface-controls.jpg`](docs/screenshots/01-interface-controls.jpg) is a cropped capture of the actual browser interface controls and four-class legend. It does not show prediction output; it is included as a UI reference, not as accuracy evidence. Other local evidence captures and the separate redacted evidence archive are not included in this source snapshot.
+Two selected redacted M70 UI-evidence screenshots are published under [`docs/evidence/screenshots/`](docs/evidence/screenshots/README.md): the app-ready state and invalid-image handling path. They document limited UI/runtime behaviour, not independent model accuracy or field validation. The two inference captures are withheld because redistribution rights for the embedded source photo have not been established. The complete evidence ZIP, logs, checkpoint and training datasets are not published. The original cropped interface-controls screenshot remains under `docs/screenshots/`.
 
 ## Model evaluation and qualification
 
