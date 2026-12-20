@@ -31,10 +31,9 @@ jobs:
           test -s /tmp/ppe-source/README.md
           test -s /tmp/ppe-source/app/__init__.py
           test -s /tmp/ppe-source/tests/test_app.py
+          rm -f /tmp/ppe-source/.github/workflows/test.yml
           cp -a /tmp/ppe-source/. .
           rm -rf bootstrap/chunks
-          rm -f .github/workflows/expand-source.yml
-          rm -f .github/workflows/assemble-source.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
