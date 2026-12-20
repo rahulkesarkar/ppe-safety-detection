@@ -1,10 +1,14 @@
-# Selected M70 browser evidence screenshots
+# Public M70 UI evidence screenshots
 
-This directory contains four selected screenshots from the local M70 still-image inference prototype. The two inference captures have their full source-photo display areas covered with opaque masks because the source-image redistribution rights could not be established. The application UI and available non-photo result/status elements are retained where visible.
+This directory intentionally contains only two screenshots from the local M70 still-image inference prototype:
 
 1. `01-app-ready.png` — application ready state and image-upload control.
-2. `02-genuine-image-inference.png` — inference UI; source-photo area masked.
-3. `03-invalid-image-error.png` — invalid-image handling path.
-4. `04-running-detection.png` — running detection UI; source-photo area masked.
+2. `03-invalid-image-error.png` — invalid-image handling path.
 
-The redaction-review record documents operator review and file hashes. These screenshots document limited UI/runtime behaviour; they are not an independent model-accuracy benchmark, field-validation result, production-readiness assessment or safety certification.
+## Inference screenshots withheld from publication
+
+Two additional local captures document genuine-image inference and a running detection. They are **not displayed in this public repository or portfolio** because redistribution rights for the source photograph embedded in those captures could not be established.
+
+This restriction concerns publication of the screenshots only. It does not mean that the local inference workflow failed. The captures remain part of the local project evidence, but are not redistributed here.
+
+The two published screenshots document limited UI/runtime behaviour; they are not an independent model-accuracy benchmark, field-validation result, production-readiness assessment or safety certification.
