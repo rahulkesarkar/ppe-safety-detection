@@ -1,6 +1,6 @@
 # Dataset qualification status — 20 December 2026
 
-<badge>Decision: NOT GRANTED</badge>
+**Decision: NOT GRANTED**
 
 ## Final decision
 
