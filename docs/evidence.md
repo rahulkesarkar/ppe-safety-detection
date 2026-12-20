@@ -15,9 +15,7 @@ These are runtime and service-contract checks. The 38 tests use a deterministic 
 
 ## Screenshots and evidence archive
 
-Two selected redacted screenshots are published under [`evidence/screenshots/`](evidence/screenshots/README.md): the app-ready state and invalid-image handling path. They document limited local M70 UI/runtime behaviour; they are not an independent accuracy benchmark or field-validation result.
-
-The two inference captures are withheld because redistribution rights for the embedded source photo have not been established. The evidence ZIP, logs, checkpoint and dataset files are not published.
+Four selected screenshots are published under [`evidence/screenshots/`](evidence/screenshots/README.md). The app-ready and invalid-image captures are shown as selected; the two inference captures have the entire source-photo display area masked because the photo's redistribution rights could not be established. They document limited local M70 UI/runtime behaviour; they are not an independent accuracy benchmark or field-validation result. The evidence ZIP, logs, checkpoint and dataset files are not published.
 
 ## Model and dataset qualification
 
