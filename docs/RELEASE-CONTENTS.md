@@ -1,7 +1,13 @@
 # Public source snapshot contents
 
-Included: complete current local-inference application source available to this release assembly, HTML/CSS/JavaScript UI, setup and checkpoint-validation scripts, unit tests, CI workflow, and project/evidence disclosures.
+Included: the Flask still-image inference application, browser assets, local setup and checkpoint-validation scripts, service tests, GitHub Actions source-test workflow, historical training summary, model card, dataset qualification and provenance disclosures, architecture notes, third-party notices, and one people-free interface-controls screenshot.
 
-Intentionally excluded: model checkpoint binary, training and validation data, labels, source imagery, personal credentials, local evidence archives, unreviewed screenshots containing people, caches, virtual environments, and generated runtime files.
+Intentionally excluded:
 
-The current repository snapshot contains one cropped, authentic UI-controls screenshot. The separate four-image public-redacted evidence archive was created on the target Mac, but its bytes were not present in the source assembly used for this commit; this snapshot therefore does not claim to contain that archive.
+- The `REPLACEMENT-best.pt` checkpoint binary. Its exact expected size and SHA-256 are documented, and the acquisition script verifies the downloaded file, but the binary itself was not present in the available Library materials for this update.
+- Training/validation images, labels, external test images, raw datasets, video frames and dataset archives. Source-level attribution and redistribution permissions are not cleared.
+- The full original training notebook and the full target-Mac four-image redacted verification archive. The Library had a compact checkpoint-recovery notebook and evidence-utility scripts, but not the binary checkpoint or four screenshot payloads.
+- The newly provided inference-session screenshot containing a worksite photo with unresolved source rights.
+- Credentials, caches, virtual environments and generated runtime files.
+
+This release therefore provides the inspectable application source and an evidence summary; it is not a complete archival copy of the training lifecycle or all local verification media.
