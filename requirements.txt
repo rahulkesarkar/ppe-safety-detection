@@ -1,0 +1,5 @@
+Flask==3.1.2
+Pillow==12.3.0
+numpy==2.3.5
+ultralytics==8.4.224
+pytest==9.0.2

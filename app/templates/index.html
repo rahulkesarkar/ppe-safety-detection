@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPE Safety Detection — M70</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PPE SAFETY DETECTION</p>
+        <h1>M70 · Four-class PPE detector</h1>
+        <p class="subheading">Local image analysis using the frozen YOLO11n development checkpoint.</p>
+      </div>
+      <span id="healthBadge" class="status status-warn">Checking model…</span>
+    </header>
+
+    <section class="notice" role="note">
+      <strong>Prototype, not a safety certification tool.</strong>
+      Predictions can be wrong. A qualified person must independently assess PPE and site conditions.
+    </section>
+
+    <section class="workspace">
+      <div class="panel controls">
+        <h2>Analyze an image</h2>
+        <p class="muted">Select a JPG, PNG, or WEBP image. The image is processed locally by this application.</p>
+        <label class="upload" for="imageInput">
+          <span class="upload-icon">＋</span>
+          <strong>Choose image</strong>
+          <span id="fileName" class="muted">Maximum 10 MB</span>
+        </label>
+        <input id="imageInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+        <div class="settings">
+          <label for="confidence">Confidence display filter <output id="confidenceValue">0.25</output></label>
+          <input id="confidence" type="range" min="0.05" max="0.95" step="0.05" value="0.25">
+          <p class="hint">This controls which predictions are returned. It is not a validated PPE compliance threshold.</p>
+        </div>
+        <button id="analyzeButton" disabled>Run detection</button>
+        <p id="message" class="message message-info" role="status" aria-live="polite">Choose an image to begin.</p>
+        <div class="legend">
+          <h3>Model classes</h3>
+          <ul>
+            <li><span class="dot c0"></span>Helmet</li>
+            <li><span class="dot c1"></span>Vest</li>
+            <li><span class="dot c2"></span>No helmet</li>
+            <li><span class="dot c3"></span>No vest</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="preview-heading">
+          <h2>Detection preview</h2>
+          <span id="imageDimensions" class="muted"></span>
+        </div>
+        <div id="previewEmpty" class="empty-state">Your selected image and detections will appear here.</div>
+        <canvas id="previewCanvas" role="img" aria-label="Selected image with PPE detections" hidden></canvas>
+      </div>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="results-heading">
+        <h2>Detection results</h2>
+        <span id="latency" class="muted"></span>
+      </div>
+      <div id="summary" class="summary-grid">
+        <div class="summary-item"><span>Helmet</span><strong id="countHelmet">—</strong></div>
+        <div class="summary-item"><span>Vest</span><strong id="countVest">—</strong></div>
+        <div class="summary-item"><span>No helmet</span><strong id="countNoHelmet">—</strong></div>
+        <div class="summary-item"><span>No vest</span><strong id="countNoVest">—</strong></div>
+      </div>
+      <div id="detectionsEmpty" class="muted empty-results">No analysis has been run yet.</div>
+      <div class="table-wrap">
+        <table id="detectionsTable" hidden>
+          <thead><tr><th>Class</th><th>Confidence</th><th>Bounding box (pixels)</th></tr></thead>
+          <tbody id="detectionsBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Runs on your machine by default · No images are intentionally saved by the server · M70 checkpoint is not modified.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

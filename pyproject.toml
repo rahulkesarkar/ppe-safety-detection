@@ -1,0 +1,19 @@
+[project]
+name = "ppe-t4-m70-local-deployment"
+version = "0.1.0"
+description = "Local Flask inference interface for the frozen PPE-T4 M70 YOLO11n checkpoint"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+dependencies = [
+  "Flask==3.1.2",
+  "Pillow==12.3.0",
+  "numpy==2.3.5",
+  "ultralytics==8.4.224",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
