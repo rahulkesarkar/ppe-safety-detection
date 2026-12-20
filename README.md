@@ -4,6 +4,13 @@
 
 > **Implementation status:** Historical records document CUDA fine-tuning of the M70 YOLO11n checkpoint on an NVIDIA Tesla T4. That was a separate Kaggle training workflow. This repository publishes the local Flask still-image inference application, which defaults to CPU. TensorRT engine export/inference, live or RTSP camera processing, and production MLOps orchestration/deployment are **not implemented or verified in this release**. The full portfolio title is retained as the requested project title; it must not be read as proof that every named capability has shipped.
 
+## Interactive demo availability
+
+**There is no publicly hosted interactive demo at this time.** The portfolio page is a case study, not a running inference server. The Flask application runs locally on the computer that starts it and binds to `http://127.0.0.1:5000`; that address is not a public link other visitors can open.
+
+To run the application locally, follow [One-command launch (macOS / Linux)](#one-command-launch-macos--linux) below. The launcher requires Python 3.13, `uv`, Kaggle CLI credentials, and access to the pinned Kaggle checkpoint artifact. The checkpoint is not stored in this repository; the launcher fetches the single pinned checkpoint and verifies its byte size and SHA-256 before starting the app.
+
+
 A local Flask application for image-based inference using a frozen four-class YOLO11n M70 checkpoint. The server defaults to `127.0.0.1`. Uploaded images are decoded in memory and are not intentionally persisted by the application.
 
 ## What is included
