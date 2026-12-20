@@ -1,5 +1,11 @@
 # M70 Local Deployment — Status
 
+## Public demo availability
+
+There is **no public hosted interactive demo** in this release. The Flask application is a local service bound to `127.0.0.1:5000`, not a remotely accessible endpoint. The GitHub repository and portfolio case study provide source code and documentation; neither launches a hosted inference session.
+
+To run locally, use [the one-command launcher](README.md#one-command-launch-macos--linux). It requires Python 3.13, `uv`, Kaggle CLI credentials and access to the pinned checkpoint artifact. The checkpoint binary is not committed; the launcher fetches and verifies it before starting the local app.
+
 ## Verified target-Mac integration
 
 - The frozen `REPLACEMENT-best.pt` checkpoint was recorded in Kaggle dataset version 15 and validated against the expected byte size and SHA-256.
